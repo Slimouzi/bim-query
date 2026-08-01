@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from bim_core.bim_object import BimObject, ClassificationRef
+
 from bim_query.property_aliases import (
     ACOUSTIC_ALIASES,
     DIMENSION_ALIASES,

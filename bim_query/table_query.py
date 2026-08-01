@@ -28,14 +28,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
-
 from bim_core.bim_object import BimObject
 from bim_core.filters import DEFAULT_LIMIT, MAX_LIMIT, ObjectFilter
 from bim_core.model_snapshot import ModelSnapshot
+from pydantic import BaseModel, ConfigDict, Field
+
 from .filtering import object_matches
-from .views import iter_bim_objects
 from .property_aliases import resolve_requested_field
+from .views import iter_bim_objects
 
 # ── Modèles ──────────────────────────────────────────────────────────────
 
