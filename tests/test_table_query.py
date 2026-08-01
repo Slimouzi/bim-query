@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import pytest
-
 from bim_core.filters import ObjectFilter
 from bim_core.model_snapshot import ModelSnapshot
+
 from bim_query.table_query import (
     KNOWN_FIELDS,
     BimQuery,

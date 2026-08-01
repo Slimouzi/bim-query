@@ -7,7 +7,6 @@ Couvre les 3 entrées : :func:`apply_object_filter`,
 from __future__ import annotations
 
 import pytest
-
 from _doubles import (
     ClassificationSuggestionEntry,
     ClassificationSuggestionStore,
@@ -21,6 +20,7 @@ from bim_core.filters import (
 )
 from bim_core.findings import ErrorType, Finding, Severity, Theme
 from bim_core.model_snapshot import ModelSnapshot
+
 from bim_query.filtering import (
     apply_finding_filter,
     apply_object_filter,
