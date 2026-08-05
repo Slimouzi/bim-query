@@ -30,15 +30,15 @@ def test_spatial_classes_is_public_and_frozen():
     }
 
 
-def test_the_private_name_remains_an_alias_of_the_public_one():
-    """Compat : le nom privé a fuité hors du paquet, il ne peut pas disparaître ici.
+def test_the_private_alias_is_gone():
+    """L'alias de compatibilité a été retiré : son consommateur a migré.
 
-    Il est importé par du code de production d'``audit-bim-i3f`` à travers une
-    façade. Le retirer dans la même version que la promotion casserait un
-    consommateur réel sans que rien ne l'annonce — la migration et la
-    suppression sont deux lots, dans cet ordre.
+    Il n'a existé que le temps d'un lot. Le garder « au cas où » aurait figé la
+    fuite qu'il documentait : un nom privé importable devient une API de fait,
+    et le prochain appelant l'emprunterait sans savoir qu'il ne devait pas.
     """
-    assert views._SPATIAL_CLASSES is views.SPATIAL_CLASSES
+    assert not hasattr(views, "_SPATIAL_CLASSES")
+    assert hasattr(views, "SPATIAL_CLASSES")
 
 
 def test_filtering_still_consults_the_public_constant():
