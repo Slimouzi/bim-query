@@ -38,7 +38,7 @@ from .table_query import (
     BimQueryRow,
     query_bim_table,
 )
-from .views import bim_object_from_element, iter_bim_objects
+from .views import SPATIAL_CLASSES, bim_object_from_element, iter_bim_objects
 
 __all__ = [
     # filtering
@@ -51,6 +51,7 @@ __all__ = [
     # views
     "iter_bim_objects",
     "bim_object_from_element",
+    "SPATIAL_CLASSES",
     # table query
     "BimQuery",
     "BimQueryRow",
