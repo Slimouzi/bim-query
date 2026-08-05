@@ -28,15 +28,25 @@ from bim_core.model_snapshot import ModelSnapshot
 # Cache des index spatiaux par snapshot (id() → mapping)
 _SPATIAL_INDEX_ATTR = "_audit_bim_spatial_index"
 
-# Classes spatiales hors filtrage objets (les BimObjects sont les
-# *components* — pas les Site/Building/Storey/Space/Zone eux-mêmes).
-_SPATIAL_CLASSES = {
-    "IfcSite",
-    "IfcBuilding",
-    "IfcBuildingStorey",
-    "IfcSpace",
-    "IfcZone",
-}
+#: Classes spatiales exclues du filtrage d'objets : un ``BimObject`` est un
+#: *composant*, pas le conteneur qui l'abrite. Un consommateur qui compose sa
+#: propre sélection a besoin de cette liste pour distinguer les deux — d'où son
+#: passage en API publique.
+SPATIAL_CLASSES: frozenset[str] = frozenset(
+    {
+        "IfcSite",
+        "IfcBuilding",
+        "IfcBuildingStorey",
+        "IfcSpace",
+        "IfcZone",
+    }
+)
+
+#: Alias de compatibilité. Le nom privé a fuité hors du paquet : il était
+#: ré-exporté par une façade d'``audit-bim-i3f``, donc importé par du code de
+#: production. Le retirer sèchement casserait un consommateur réel sans que rien
+#: ne l'annonce ; il disparaîtra quand ce consommateur aura migré.
+_SPATIAL_CLASSES = SPATIAL_CLASSES
 
 
 def _build_spatial_index(snapshot: ModelSnapshot) -> dict[str, dict[str, str | None]]:
@@ -69,7 +79,7 @@ def _build_spatial_index(snapshot: ModelSnapshot) -> dict[str, dict[str, str | N
         elif ntype == "IfcZone":
             zone_uuid, zone_name = nuuid, nname
 
-        if nuuid and ntype not in _SPATIAL_CLASSES:
+        if nuuid and ntype not in SPATIAL_CLASSES:
             # On indexe les composants (pas les containers eux-mêmes).
             out[nuuid] = {
                 "storey_uuid": storey_uuid,
@@ -260,7 +270,7 @@ def iter_bim_objects(
             audit "objets" porte sur les composants.
     """
     for el in snapshot.elements:
-        if not include_spatial and el.get("type") in _SPATIAL_CLASSES:
+        if not include_spatial and el.get("type") in SPATIAL_CLASSES:
             continue
         yield bim_object_from_element(el, snapshot)
     if include_spatial:
