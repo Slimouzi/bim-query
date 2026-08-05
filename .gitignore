@@ -22,3 +22,7 @@ coverage.xml
 # OS / editor
 .DS_Store
 *.swp
+
+# Paquet-bibliothèque résolu par tag Git : le lock appartient au consommateur,
+# pas à la brique. Les six autres paquets first-party ne le suivent pas non plus.
+uv.lock
