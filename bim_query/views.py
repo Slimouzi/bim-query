@@ -42,12 +42,6 @@ SPATIAL_CLASSES: frozenset[str] = frozenset(
     }
 )
 
-#: Alias de compatibilité. Le nom privé a fuité hors du paquet : il était
-#: ré-exporté par une façade d'``audit-bim-i3f``, donc importé par du code de
-#: production. Le retirer sèchement casserait un consommateur réel sans que rien
-#: ne l'annonce ; il disparaîtra quand ce consommateur aura migré.
-_SPATIAL_CLASSES = SPATIAL_CLASSES
-
 
 def _build_spatial_index(snapshot: ModelSnapshot) -> dict[str, dict[str, str | None]]:
     """Construit l'index UUID → {storey_uuid, storey_name, space_uuid,
