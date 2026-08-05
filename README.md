@@ -1,7 +1,7 @@
 # bim-query
 
 Couche **requête / sélection read-only** sur un modèle BIM, extraite de
-[`audit-bim-i3f`](https://github.com/Slimouzi/audit-bim-i3f). Elle travaille sur
+[`audit-bim-i3f`](https://github.com/Slimouzi/audit-bim-mcp). Elle travaille sur
 un `ModelSnapshot` **normalisé** (contrat défini dans
 [`bim-core`](https://github.com/Slimouzi/bim-core)) et **n'écrit jamais** dans
 BIMData : ni appel réseau, ni mutation.
