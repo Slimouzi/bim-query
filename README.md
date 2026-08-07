@@ -35,7 +35,7 @@ git clone https://github.com/Slimouzi/bim-query.git
 cd bim-query
 python -m venv .venv && source .venv/bin/activate
 # bim-core n'est pas publié sur PyPI : on l'installe d'abord depuis son tag Git,
-# sinon la résolution de la dépendance ``bim-core>=0.3.0,<0.4`` échoue.
+# sinon la résolution de la dépendance ``bim-core>=0.4.0,<0.5`` échoue.
 pip install "git+https://github.com/Slimouzi/bim-core.git@bim-core-v0.4.0"
 pip install -e ".[dev]"
 ```
