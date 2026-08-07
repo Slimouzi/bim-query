@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bim-query"
-version = "0.1.6"
+version = "0.1.7"
 description = "Couche requête/sélection read-only sur un ModelSnapshot normalisé : filtrage déclaratif, alias sémantiques, requêtes tabulaires et presets métier. Dépend de bim-core uniquement."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -37,7 +37,7 @@ dependencies = [
     # (résolu via la source Git ci-dessous — bim-core n'est pas publié sur PyPI).
     # bim-query ne dépend PAS de bimdata-read : le snapshot est produit en amont,
     # ce package le consomme déjà normalisé (source-agnostique).
-    "bim-core>=0.3.0,<0.4",
+    "bim-core>=0.4.0,<0.5",
     "pydantic>=2,<3",
 ]
 
@@ -53,7 +53,7 @@ Homepage = "https://github.com/Slimouzi/bim-query"
 Repository = "https://github.com/Slimouzi/bim-query"
 
 [tool.uv.sources]
-bim-core = { git = "https://github.com/Slimouzi/bim-core.git", tag = "bim-core-v0.3.0" }
+bim-core = { git = "https://github.com/Slimouzi/bim-core.git", tag = "bim-core-v0.4.0" }
 
 [tool.setuptools.packages.find]
 include = ["bim_query*"]

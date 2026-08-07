@@ -72,4 +72,4 @@ __all__ = [
     "get_preset",
 ]
 
-__version__ = "0.1.4"
+__version__ = "0.1.7"
